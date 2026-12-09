@@ -30,7 +30,7 @@
       "Qwen4-35B-A3B" = {
         hf-repo = "unsloth/Qwen4-35B-A3B-GGUF";
         hf-file = "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf";
-        ctx-size = "128000";
+        ctx-size = "100000";
         cache-type-k = "q8_0";
         cache-type-v = "q8_0";
 
