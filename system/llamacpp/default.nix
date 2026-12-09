@@ -35,12 +35,13 @@
         cache-type-v = "q8_0";
 
         # Engram: standalone n-gram table (Q8_0, 21.8 GB, near-lossless:
-        # RMSE 0.0053 vs BF16) on the bulkstorage SSD, paged in on demand:
-        # zero VRAM, no pinned RAM. With `ple`, the quant's own table shard
-        # (shard 2) is not needed. One-time download:
-        #   curl -L -o /home/akseli/.llamacpp/Qwen4-35B-A3B-engram-Q8_0.gguf_file \
+        # RMSE 0.0053 vs BF16) in the service's cache dir on the system SSD,
+        # paged in on demand: zero VRAM, no pinned RAM. With `ple`, the
+        # quant's own table shard (shard 2) is not needed. One-time download
+        # (as root, so the dynamic-user sandbox can read it):
+        #   sudo curl -L -o /var/cache/llama-cpp/Qwen4-35B-A3B-engram-Q8_0.gguf_file \
         #     https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/engram/Qwen4-35B-A3B-engram-Q8_0.gguf_file
-        ple = "/home/akseli/.llamacpp/Qwen4-35B-A3B-engram-Q8_0.gguf_file";
+        ple = "/var/cache/llama-cpp/Qwen4-35B-A3B-engram-Q8_0.gguf_file";
         load-mode = "mmap";
         lazy-mode = "on";
         override-tensor = "per_layer_token_embd=CPU";
@@ -69,8 +70,6 @@
   };
 
   systemd.services.llama-cpp = {
-    # The service runs with ProtectHome; expose only the engram dir read-only.
-    serviceConfig.ReadOnlyPaths = [ "/home/akseli/.llamacpp" ];
     environment = {
       XDG_CACHE_HOME = "/var/cache/llama-cpp";
       MESA_SHADER_CACHE_DIR = "/var/cache/llama-cpp";
