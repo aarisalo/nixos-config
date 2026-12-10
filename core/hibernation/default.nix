@@ -13,6 +13,12 @@
   powerManagement.enable = true;
 
   services.power-profiles-daemon.enable = true;
-  services.logind.settings.Login.PowerKey  ="hibernate";
-  services.logind.settings.Login.PowerKeyLongPress = "poweroff";
+  # NOTE: systemd-logind's keys are HandlePowerKey / HandlePowerKeyLongPress.
+  # `PowerKey` is not a valid logind.conf key: NixOS writes it verbatim into
+  # [Login] without validating it, logind logs "Unknown key 'PowerKey' ...,
+  # ignoring" and falls back to its default action (poweroff). That silently
+  # turned the power button into a power-off, so no hibernation image was ever
+  # written and every boot logged "PM: Image not found (code -22)".
+  services.logind.settings.Login.HandlePowerKey = "hibernate";
+  services.logind.settings.Login.HandlePowerKeyLongPress = "poweroff";
 }

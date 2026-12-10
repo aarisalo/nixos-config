@@ -17,6 +17,13 @@ output "HDMI-A-1" {
     transform "normal"
 }
 
+input {
+    // Let logind handle the power button (HandlePowerKey=hibernate in
+    // core/hibernation/default.nix). Without this, niri inhibits power-key
+    // handling and forces suspend instead.
+    disable-power-key-handling
+}
+
 gestures {
     hot-corners {
         off
