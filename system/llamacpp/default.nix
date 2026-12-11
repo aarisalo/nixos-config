@@ -27,7 +27,7 @@
         # quantization error at the 256k tail, where q4-class K caches fail
         # retrieval silently and q8_0 divergence grows with context. If it won't
         # come up, fall back to cache-type-v = "q8_0" (delta +1.2 GB) or ctx 128000.
-        ctx-size = "256000";
+        ctx-size = "262144";
         cache-type-k = "f16";
         cache-type-v = "f16";
 
@@ -77,6 +77,41 @@
         repeat-penalty = "1.0";
         reasoning = "on";
         reasoning-effort = "high"; # Qwen4 template only accepts xhigh/high/low/off
+      };
+
+      # Swift-Qwen4-35B-A3B (UkisAI): reasoning-efficient derivative of the same
+      # base model, quantized with the identical ISTA GSQ-RCO per-tensor
+      # allocations. Same IQ3_XXS tier, same flags as above. The ple table is
+      # the same base-model BF16 n-gram file already cached from the ISTA repo;
+      # Swift ships its own copy under ngram/ but it is not needed separately.
+      "Swift-Qwen4-35B-A3B-GSQ" = {
+        hf-repo = "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF";
+        hf-file = "Swift-Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf";
+        ctx-size = "262144";
+        cache-type-k = "f16";
+        cache-type-v = "f16";
+
+        ple = "/var/cache/llama-cpp/Qwen4-35B-A3B-ngram-BF16.gguf";
+        load-mode = "mmap";
+        lazy-mode = "on";
+        override-tensor = "per_layer_token_embd=CPU";
+
+        spec-type = "draft-mtp";
+        spec-draft-n-max = "3";
+
+        flash-attn = "on";
+        parallel = "1";
+        fit = "off"; # fail loudly rather than OOM the desktop
+        mmproj-offload = "false";
+
+        temp = "1.0";
+        top-p = "0.95";
+        top-k = "20";
+        min-p = "0.0";
+        presence-penalty = "0.0";
+        repeat-penalty = "1.0";
+        reasoning = "on";
+        reasoning-effort = "xhigh";
       };
 
     };
