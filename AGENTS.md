@@ -21,13 +21,23 @@ Terminology in `GLOSSARY.md`. Details in `docs/agents/nix.md`.
 
 ## Git and NixOS rebuild
 
-Git rules:
+Run yourself:
 
-- Do not run any git commands, if changes need to be applied user runs git commands
+- Git inspection (`status`, `diff`, `log`, `show`, `blame`, `rev-parse`) and local recording (`add`, `commit`).
+- `nixos-rebuild build` and `nixos-rebuild test` — `test` needs sudo; it applies to the running session only and reverts on reboot. If sudo asks for a password, hand me the command instead.
 
-NixOS rebuilds
+Hand me the command, ready to run, for everything else that changes state:
+`push`, `pull`, `stash`, `reset`, `rebase`, branch and remote changes; `nixos-rebuild switch`/`boot` and `nix flake update`.
 
-- Do not try to run any nixos-rebuild or nixos flake commands, if rebuild or flake updates are needed prompt user to do so
+## Verifying config changes
+
+After editing the configuration, run these and report which passed:
+
+1. `nix eval --raw .#nixosConfigurations.nixpc.config.system.build.toplevel.drvPath` — syntax, renamed or unknown options, broken imports.
+2. `nixos-rebuild build --flake .#nixpc` — closure builds; writes `./result` in the repo root.
+3. `nixos-rebuild dry-activate --flake .#nixpc` — which units activation would touch (the list is incomplete by design).
+
+These three never run the activation script, so activation-time breakage stays invisible to them. When activation matters and no root is available, `nixos-rebuild build-vm` boots the config in QEMU (`/dev/kvm` is world-accessible) — slow, so reach for it deliberately.
 
 ## MCP servers
 
