@@ -28,12 +28,18 @@
   # Carnelian: Strata engine (gfx1100-tuned fork) behind serve/server.py —
   # OpenAI/Anthropic API on 127.0.0.1:8081 (8080 is llama-cpp). Everything
   # lives under ~/carnelian (clone + models), outside the store, per
-  # plans/PLAN.md; only this wiring is declarative.
+  # plans/PLAN.md; only this wiring is declarative. nixos-rebuild never
+  # touches the engine binary, models or venv.
   # --lazy: the API listens at boot but the model loads only on the first
   # request, so VRAM stays free for llama-cpp until Carnelian is actually
   # used. 24 GB cannot hold both models at once: free the card with
-  #   curl -X POST 127.0.0.1:8081/unload?wait=1
+  #   curl -X POST -H 'Content-Type: application/json' -d '{}' 'http://127.0.0.1:8081/unload?wait=30'
   # (the next Carnelian request reloads it), or stop llama-cpp first.
+  # Updating after `git pull` in ~/carnelian/Carnelian (full checklist in
+  # ~/carnelian/README.md):
+  #   ~/carnelian/rebuild-engine.sh    # engine, if engine/ changed
+  #   ~/carnelian/rebuild-vision.sh    # picture reader, if tools/vision changed
+  #   systemctl --user restart carnelian
   systemd.user.services.carnelian = {
     Unit = {
       Description = "Carnelian (Strata gfx1100) OpenAI/Anthropic-compatible server";
