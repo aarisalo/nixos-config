@@ -35,6 +35,8 @@
   # used. 24 GB cannot hold both models at once: free the card with
   #   curl -X POST -H 'Content-Type: application/json' -d '{}' 'http://127.0.0.1:8081/unload?wait=30'
   # (the next Carnelian request reloads it), or stop llama-cpp first.
+  # "idle_unload_s": 1800 in the run config does this automatically after
+  # 30 min without requests; the next request reloads the model.
   # Updating after `git pull` in ~/carnelian/Carnelian (full checklist in
   # ~/carnelian/README.md):
   #   ~/carnelian/rebuild-engine.sh    # engine, if engine/ changed

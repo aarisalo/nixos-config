@@ -62,6 +62,7 @@
     "repetition_penalty": 1.0
   },
   "reasoning_effort": "high",
+  "idle_unload_s": 1800,
   "vision": {
     "exe": "/home/akseli/carnelian/Carnelian/build-vision/bin/strata-vision",
     "mmproj": "/home/akseli/carnelian/models/vision/mmproj-BF16.gguf",
