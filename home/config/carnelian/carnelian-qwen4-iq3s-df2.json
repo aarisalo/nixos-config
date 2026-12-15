@@ -61,5 +61,13 @@
     "presence_penalty": 0.0,
     "repetition_penalty": 1.0
   },
-  "reasoning_effort": "high"
+  "reasoning_effort": "high",
+  "vision": {
+    "exe": "/home/akseli/carnelian/Carnelian/build-vision/bin/strata-vision",
+    "mmproj": "/home/akseli/carnelian/models/vision/mmproj-BF16.gguf",
+    "model": "/home/akseli/carnelian/models/qwen4-35b-a3b-gsq-rco-iq3s-trunk40.gguf",
+    "gpu": false,
+    "max_tokens": 300,
+    "threads": 8
+  }
 }
