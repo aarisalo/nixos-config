@@ -10,3 +10,4 @@ result-*
 
 # Ignore local helper scripts (not part of the Nix build)
 scripts/
+plans/

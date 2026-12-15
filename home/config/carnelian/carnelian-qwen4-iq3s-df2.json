@@ -1,0 +1,65 @@
+{
+  "exe": "/home/akseli/carnelian/Carnelian/build-q4-hip/strata",
+  "args": [
+    "--pack", "/home/akseli/carnelian/models/pack-gsq-iq3s",
+    "--native", "/home/akseli/carnelian/models/qwen4-35b-a3b-gsq-rco-iq3s-trunk40.gguf",
+    "--native-dense-gguf", "/home/akseli/carnelian/models/qwen4-35b-a3b-gsq-rco-iq3s-trunk40.gguf",
+    "--ple-gguf", "/home/akseli/carnelian/models/GSQ-RCO-IQ3_S/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+    "--expert-profile", "/home/akseli/carnelian/models/expert-profile-40x256.bin",
+    "--expert-cache", "auto",
+    "--prefill", "auto",
+    "--max-context", "262144",
+    "--kv", "int8",
+    "--vram-reserve-mib", "768",
+    "--conversation-cache-mib", "4096",
+    "--conversation-cache-slots", "4",
+    "--conversation-cache-min-free-mib", "3072",
+    "--draft", "dflash2",
+    "--draft-model", "/home/akseli/carnelian/models/dflash2-qwen4-q8.pack",
+    "--draft-tap", "block-input",
+    "--draft-fallback", "none",
+    "--spec", "6",
+    "--draft-cap", "6",
+    "--spec-min-p", "0",
+    "--draft-conf", "0.4",
+    "--lookup-chain", "3",
+    "--mtp-draft-vocab", "/home/akseli/carnelian/Carnelian/terminal/data/draft_vocab_en.bin"
+  ],
+  "cwd": "/home/akseli/carnelian/Carnelian",
+  "tokenizer": "/home/akseli/carnelian/models/pack-gsq-iq3s/tokenizer",
+  "model_name": "qwen4-35b-a3b-gsq-rco-iq3_s",
+  "log": "/home/akseli/carnelian/models/carnelian-engine.log",
+  "lib_dirs": [],
+  "port": 8081,
+  "backend": "hip",
+  "env": {
+    "HIP_VISIBLE_DEVICES": "0",
+    "ROCR_VISIBLE_DEVICES": "0",
+    "STRATA_HIPBLASLT_TUNING": "/home/akseli/carnelian/Carnelian/terminal/tools/hip/gfx1100-hipblaslt-100500.txt"
+  },
+  "gpu": 0,
+  "gpus_asked": true,
+  "host": "127.0.0.1",
+  "effort_position": "end",
+  "drafting": "dflash2",
+  "dflash2": {
+    "pack": "/home/akseli/carnelian/models/dflash2-qwen4-q8.pack",
+    "family": "qwen4",
+    "tap": "block-input"
+  },
+  "user_args": [
+    "--spec", "6",
+    "--draft-conf", "0.4",
+    "--lookup-chain", "3",
+    "--mtp-draft-vocab", "/home/akseli/carnelian/Carnelian/terminal/data/draft_vocab_en.bin"
+  ],
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repetition_penalty": 1.0
+  },
+  "reasoning_effort": "high"
+}
