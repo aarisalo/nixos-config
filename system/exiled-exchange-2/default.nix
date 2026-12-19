@@ -1,12 +1,12 @@
 { pkgs, ...}:
 
 let
-  version = "0.16.3";
+  version = "1.0.104";
   pname = "exiled-exchange-2";
 
   src = pkgs.fetchurl {
     url = "https://github.com/Kvan7/Exiled-Exchange-2/releases/download/v${version}/Exiled-Exchange-2-${version}.AppImage";
-    hash = "sha256:6801c510b7652fb71c729cc05bd44e1c5d616430274064cb2ed0e89d2d024f64";
+    hash = "sha256:3fa46bd23b579dadeea780346d0b55b89c05ea332aa3332350aa3450b27b7996";
   };
 
   exiled-exchange-2 = pkgs.appimageTools.wrapType2 rec {
