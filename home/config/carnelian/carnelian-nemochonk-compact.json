@@ -2,7 +2,7 @@
   "exe": "/home/akseli/carnelian/Carnelian/build-nc-hip/strata-nemochonk",
   "args": [
     "--model", "/home/akseli/carnelian/models/nemochonk/NemoChonk-Nano-95B-A7B-Compact.strata",
-    "--ctx", "32768",
+    "--ctx", "262144",
     "--ram-gib", "26.0",
     "--vram-gib", "20.5"
   ],
