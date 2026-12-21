@@ -46,6 +46,40 @@
   # The run config asks for the GPU picture reader with the CPU one as its
   # fallback (vision.cpu_exe). A re-run of upstream setup.sh rewrites the run
   # config: re-check it.
+  # NemoChonk-Nano-95B-A7B Compact (.strata pack) on the ncx runtime
+  # (build-nc-hip/strata-nemochonk, rebuilt by ~/carnelian/rebuild-nemochonk.sh
+  # when engine/src/nemochonk/ changes) — same serve/server.py pattern as
+  # carnelian above, OpenAI API on 127.0.0.1:8082. Packs + DMTP5 drafter +
+  # Vision shard live in ~/carnelian/models/nemochonk/ (wired via the
+  # nemochonk_dmtp5 / nemochonk_vision / nemochonk_vision_device run-config
+  # keys; server.py builds the --dmtp5/--vision flags from them at start).
+  # 24 GB VRAM holds one model at a time: before loading this one, free the
+  # card from the qwen4 service (or vice versa):
+  #   curl -X POST -H 'Content-Type: application/json' -d '{}' 'http://127.0.0.1:8081/unload?wait=30'
+  #   curl -X POST -H 'Content-Type: application/json' -d '{}' 'http://127.0.0.1:8082/unload?wait=30'
+  # NCX_PAGEABLE_RAM_GIB=4 + MemoryMax=40G + MemorySwapMax=0 keep the 35.5 GiB
+  # pack's expert cache inside RAM limits (upstream README run notes).
+  systemd.user.services.nemochonk = {
+    Unit = {
+      Description = "NemoChonk-Nano-95B-A7B Compact (Strata ncx gfx1100) OpenAI-compatible server";
+    };
+
+    Service = {
+      Type = "simple";
+      WorkingDirectory = "/home/akseli/carnelian/Carnelian/terminal";
+      ExecStart = "/home/akseli/carnelian/Carnelian/.venv/bin/python serve/server.py --engine strata --config /home/akseli/.dotfiles/home/config/carnelian/carnelian-nemochonk-compact.json --host 127.0.0.1 --port 8082 --lazy";
+      Environment = "LD_LIBRARY_PATH=${pkgs.rocmPackages.clr}/lib:${pkgs.rocmPackages.rocm-runtime}/lib:${pkgs.rocmPackages.hipblas}/lib:${pkgs.rocmPackages.hipblaslt}/lib:${pkgs.rocmPackages.rocblas}/lib";
+      Restart = "on-failure";
+      RestartSec = 15;
+      MemorySwapMax = 0;
+      MemoryMax = "40G";
+    };
+
+    Install = {
+      WantedBy = [ "default.target" ];
+    };
+  };
+
   systemd.user.services.carnelian = {
     Unit = {
       Description = "Carnelian (Strata gfx1100) OpenAI/Anthropic-compatible server";
