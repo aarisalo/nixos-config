@@ -7,6 +7,7 @@
     "--vram-gib", "20.5"
   ],
   "cwd": "/home/akseli/carnelian/Carnelian",
+  "tokenizer": "/home/akseli/carnelian/models/nemochonk/tokenizer-serve",
   "model_name": "nemochonk-nano-95b-a7b-compact",
   "log": "/home/akseli/carnelian/models/nemochonk/engine.log",
   "lib_dirs": [],
