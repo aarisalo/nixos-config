@@ -15,7 +15,8 @@
   "env": {
     "HIP_VISIBLE_DEVICES": "0",
     "ROCR_VISIBLE_DEVICES": "0",
-    "NCX_PAGEABLE_RAM_GIB": "4"
+    "NCX_PAGEABLE_RAM_GIB": "4",
+    "NCX_KV_TYPE": "q8_0"
   },
   "gpu": 0,
   "gpus_asked": true,
