@@ -64,10 +64,11 @@
   "reasoning_effort": "high",
   "idle_unload_s": 1800,
   "vision": {
-    "exe": "/home/akseli/carnelian/Carnelian/build-vision/bin/strata-vision",
+    "exe": "/home/akseli/carnelian/Carnelian/build-vision-hip/bin/strata-vision-hip",
+    "cpu_exe": "/home/akseli/carnelian/Carnelian/build-vision/bin/strata-vision",
     "mmproj": "/home/akseli/carnelian/models/vision/mmproj-BF16.gguf",
     "model": "/home/akseli/carnelian/models/qwen4-35b-a3b-gsq-rco-iq3s-trunk40.gguf",
-    "gpu": false,
+    "gpu": true,
     "max_tokens": 300,
     "threads": 8
   }

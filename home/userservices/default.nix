@@ -27,8 +27,8 @@
 
   # Carnelian: Strata engine (gfx1100-tuned fork) behind serve/server.py —
   # OpenAI/Anthropic API on 127.0.0.1:8081 (8080 is llama-cpp). Everything
-  # lives under ~/carnelian (clone + models), outside the store, per
-  # plans/PLAN.md; only this wiring is declarative. nixos-rebuild never
+  # lives under ~/carnelian (clone + models), outside the store; only this
+  # wiring is declarative. nixos-rebuild never
   # touches the engine binary, models or venv.
   # --lazy: the API listens at boot but the model loads only on the first
   # request, so VRAM stays free for llama-cpp until Carnelian is actually
@@ -39,9 +39,13 @@
   # 30 min without requests; the next request reloads the model.
   # Updating after `git pull` in ~/carnelian/Carnelian (full checklist in
   # ~/carnelian/README.md):
-  #   ~/carnelian/rebuild-engine.sh    # engine, if engine/ changed
-  #   ~/carnelian/rebuild-vision.sh    # picture reader, if tools/vision changed
+  #   ~/carnelian/rebuild-engine.sh       # engine, if engine/ changed
+  #   ~/carnelian/rebuild-vision.sh       # CPU picture reader, if tools/vision changed
+  #   ~/carnelian/rebuild-vision-hip.sh   # GPU picture reader (strata-vision-hip), same trigger
   #   systemctl --user restart carnelian
+  # The run config asks for the GPU picture reader with the CPU one as its
+  # fallback (vision.cpu_exe). A re-run of upstream setup.sh rewrites the run
+  # config: re-check it.
   systemd.user.services.carnelian = {
     Unit = {
       Description = "Carnelian (Strata gfx1100) OpenAI/Anthropic-compatible server";
@@ -56,6 +60,10 @@
       Environment = "LD_LIBRARY_PATH=${pkgs.rocmPackages.clr}/lib:${pkgs.rocmPackages.rocm-runtime}/lib:${pkgs.rocmPackages.hipblas}/lib:${pkgs.rocmPackages.hipblaslt}/lib:${pkgs.rocmPackages.rocblas}/lib";
       Restart = "on-failure";
       RestartSec = 15;
+      # The engine's memory is model weights; swapping them costs a stall, and the graphics
+      # driver already pauses the GPU when Linux moves memory around. No swap for this cgroup:
+      # under global pressure the OOM killer takes the engine instead of stalling the desktop.
+      MemorySwapMax = 0;
     };
 
     Install = {
