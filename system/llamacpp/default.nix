@@ -102,5 +102,13 @@
       XDG_CACHE_HOME = "/var/cache/llama-cpp";
       MESA_SHADER_CACHE_DIR = "/var/cache/llama-cpp";
     };
+    serviceConfig = {
+      # Same reasoning as the carnelian/strata service (home/userservices):
+      # model weights swapping in/out costs stalls, and the driver pauses the
+      # GPU when the kernel moves memory around. No swap for this cgroup:
+      # under global pressure the OOM killer takes llama-cpp instead of
+      # stalling the desktop; a restart reloads the model.
+      MemorySwapMax = 0;
+    };
   };
 }
