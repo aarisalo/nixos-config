@@ -2,7 +2,7 @@
   "exe": "/home/akseli/carnelian/Carnelian/build-glimmer-hip/strata-glimmer",
   "args": [
     "--model", "/home/akseli/carnelian/models/glimmer/Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_S.gguf",
-    "--ctx", "32768",
+    "--ctx", "262144",
     "--kv", "q8_0",
     "--draft", "/home/akseli/carnelian/models/glimmer/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf",
     "--mmproj", "/home/akseli/carnelian/models/glimmer/mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf",
