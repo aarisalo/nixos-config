@@ -10,7 +10,7 @@
     "--prefill", "auto",
     "--max-context", "262144",
     "--kv", "int8",
-    "--vram-reserve-mib", "768",
+    "--vram-reserve-mib", "3072",
     "--conversation-cache-mib", "4096",
     "--conversation-cache-slots", "4",
     "--conversation-cache-min-free-mib", "3072",
