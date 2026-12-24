@@ -80,6 +80,39 @@
     };
   };
 
+  # Muse-Glimmer 1.5 30B (GSQ-RCO IQ3_S + unsloth DFlash-2 Q4_K_M drafter +
+  # Q8_0 mmproj) on build-glimmer-hip/strata-glimmer (zero-BLAS HIP engine,
+  # rebuilt by ~/carnelian/rebuild-glimmer.sh when engine/src/glimmer/ changes)
+  # — same serve/server.py pattern as carnelian/nemochonk above, OpenAI API on
+  # 127.0.0.1:8083, --lazy (API listens at boot, model loads on first request).
+  # 24 GB VRAM holds one model at a time: free the card with
+  #   curl -X POST -H 'Content-Type: application/json' -d '{}' 'http://127.0.0.1:8083/unload?wait=30'
+  # Benchmark shape: ctx 32768, IQ repack on by default (+2.13 GiB), peak
+  # ~17.9 GiB card VRAM + ~1.9 GiB GPU vision; MemoryMax=40G per the README run notes.
+  systemd.user.services.glimmer = {
+    Unit = {
+      Description = "Muse-Glimmer 1.5 30B (Strata glimmer HIP gfx1100) OpenAI-compatible server";
+    };
+
+    Service = {
+      Type = "simple";
+      WorkingDirectory = "/home/akseli/carnelian/Carnelian/terminal";
+      ExecStart = "/home/akseli/carnelian/Carnelian/.venv/bin/python serve/server.py --engine strata --config /home/akseli/.dotfiles/home/config/carnelian/carnelian-glimmer-iq3s-df.json --host 127.0.0.1 --port 8083 --lazy";
+      # ROCm runtime libs the out-of-store engine needs (zero-BLAS build links
+      # only hip::host; the BLAS libs are kept for consistency with the other
+      # two services and are harmless).
+      Environment = "LD_LIBRARY_PATH=${pkgs.rocmPackages.clr}/lib:${pkgs.rocmPackages.rocm-runtime}/lib:${pkgs.rocmPackages.hipblas}/lib:${pkgs.rocmPackages.hipblaslt}/lib:${pkgs.rocmPackages.rocblas}/lib";
+      Restart = "on-failure";
+      RestartSec = 15;
+      MemorySwapMax = 0;
+      MemoryMax = "40G";
+    };
+
+    Install = {
+      WantedBy = [ "default.target" ];
+    };
+  };
+
   systemd.user.services.carnelian = {
     Unit = {
       Description = "Carnelian (Strata gfx1100) OpenAI/Anthropic-compatible server";

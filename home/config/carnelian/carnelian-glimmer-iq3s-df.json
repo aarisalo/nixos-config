@@ -1,0 +1,39 @@
+{
+  "exe": "/home/akseli/carnelian/Carnelian/build-glimmer-hip/strata-glimmer",
+  "args": [
+    "--model", "/home/akseli/carnelian/models/glimmer/Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_S.gguf",
+    "--ctx", "32768",
+    "--kv", "q8_0",
+    "--draft", "/home/akseli/carnelian/models/glimmer/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf",
+    "--mmproj", "/home/akseli/carnelian/models/glimmer/mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf",
+    "--vision-mode", "gpu"
+  ],
+  "cwd": "/home/akseli/carnelian/Carnelian",
+  "tokenizer": "/home/akseli/carnelian/models/glimmer/tokenizer-serve",
+  "model_name": "muse-glimmer",
+  "arch": "muse-glimmer",
+  "family": "glimmer",
+  "log": "/home/akseli/carnelian/models/glimmer/engine.log",
+  "lib_dirs": [],
+  "port": 8083,
+  "backend": "hip",
+  "env": {
+    "HIP_VISIBLE_DEVICES": "0",
+    "ROCR_VISIBLE_DEVICES": "0"
+  },
+  "gpu": 0,
+  "gpus_asked": true,
+  "host": "127.0.0.1",
+  "drafting": "off",
+  "glimmer_draft": "/home/akseli/carnelian/models/glimmer/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf",
+  "glimmer_mmproj": "/home/akseli/carnelian/models/glimmer/mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf",
+  "glimmer_vision_device": "gpu",
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 64,
+    "min_p": 0.0
+  },
+  "reasoning_effort": "high",
+  "idle_unload_s": 1800
+}
